@@ -9,7 +9,7 @@ Voice characteristics (a biometric statistical model of a Speaker's voice repres
 ### Channel
 A predefined set of typical combinations of factors that may alter a Speakers voice in different ways (types of recording devices, communication channels or audio compression).
 
-### UBM
+### Universal Background Model (UBM)
 Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) Speaker for a given phrase. It is built from a large data set of Speaker Models that may also (but do not have to) be the models of end-users. Depending on the variety of training data each UBM may work best with different types of Channels.  
   
 A definition by [Douglas Reynolds of MIT Lincoln Laboratory](https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/0802_Reynolds_Biometrics_UBM.pdf):
@@ -27,9 +27,13 @@ Speaker's voice characteristics, much like a Speaker Model, with the distinction
 * a mobile application–software installed on Speakers private mobile phone
 Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which requires using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
 
- An externally accessible resource with a globally unique identifier that represents speaker's voice characteristics on all supported channels. Hides the complexity of multiple internal speaker models (each for a different channel) a given Voiceprint can only be assigned to one Password Group only,
-* **Voiceprint ID** – a unique Voiceprint ID number used during API method callouts which indicates the biometric model of a given user, 
-* **Playback Activity Detection (PAD)** – a system used to detect the re-use of a voice sample which has already been successfully used during a verification or an enrollment of the specified user
+Each voiceprint may belong only to one Password Group, therefore allowing one Speaker to use two Phrases would require to create two Voiceprints in different Password Groups.
+
+### Voiceprint ID
+A globally unique Voiceprint identifier used in API.
+ 
+### Playback Activity Detection (PAD)
+Detection of a replay of previously recorded utterance of a Phrase.
 
 ## Input file format Type:
 
