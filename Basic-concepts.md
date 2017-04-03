@@ -7,6 +7,15 @@ Voice characteristics (a biometric statistical model of a Speaker's voice repres
 ### Channel
 A predefined set of typical combinations of factors that may alter a Speakers voice in different ways (types of recording devices, communication channels or audio compression).
 
+### Voiceprint
+Speaker's voice characteristics, much like a Speaker Model, with the distinction that one Voiceprint may be used across different Channels. As an example you may consider having two environments in which you verify your Speakers to authorize access to the same system:
+* an IVR–automated Interactive Voice Response system that a Speaker dials into from his private mobile phone
+* a mobile application–software installed on Speakers private mobile phone
+
+Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which requires using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
+
+Each voiceprint may belong only to one Password Group, therefore allowing one Speaker to use two Phrases would require to create two Voiceprints in different Password Groups.
+
 ### Universal Background Model (UBM)
 Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) Speaker for a given phrase. It is built from a large data set of Speaker Models that may also (but do not have to) be the models of end-users. Depending on the variety of training data each UBM may work best with different types of Channels.  
   
@@ -18,14 +27,6 @@ A short sentence recorded by a Speaker in order to have the voice characteristic
 
 ### Password Group
 Groups the Speakers that are using the same phrase with a unique set of settings (e.g. verification threshold, UBM, etc.). Depending on the UBM linked to a Password Group it may work best with different types of Channels.
-
-### Voiceprint
-Speaker's voice characteristics, much like a Speaker Model, with the distinction that one Voiceprint may be used across different Channels. As an example you may consider having two environments in which you verify your Speakers to authorize access to the same system:
-* an IVR–automated Interactive Voice Response system that a Speaker dials into from his private mobile phone
-* a mobile application–software installed on Speakers private mobile phone
-Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which requires using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
-
-Each voiceprint may belong only to one Password Group, therefore allowing one Speaker to use two Phrases would require to create two Voiceprints in different Password Groups.
 
 ### Playback Activity Detection (PAD)
 Detection of a replay of previously recorded utterance of a Phrase.
