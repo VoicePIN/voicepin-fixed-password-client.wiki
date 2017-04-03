@@ -4,7 +4,10 @@
 A person that provides his voice for biometric verification (end-user).
 
 ### Speaker model
-Voice characteristics of a particular speaker in a particular environment. A speaker may have multiple models for different devices, communication channels or types of audio encoding that he may use. Because all of these  maximize the verification accuracy.
+Voice characteristics of a particular speaker in a particular environment. In order to maximize the verification accuracy, a speaker may have multiple models for different devices, communication channels or types of audio encodings that are used because all of these factors may have a significant influence on the recording, by altering the real voice of a speaker in a different ways.
+
+### Channel
+A predefined set of typical combinations of factors (types of devices, communication channels or audio encodings) that may alter a speakers voice in different ways.
 
 ### UBM
 Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) speaker for a given phrase. It is built from a large data set of speaker models that may also (but do not have to) be the models of end-users.  
