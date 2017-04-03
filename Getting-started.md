@@ -1,5 +1,3 @@
-# Getting started
-
 Follow these steps in order to integrate VoicePIN into your own product in no time!
 
 * [[Basic concepts]] - familiarize yourself with terminology used throughout this documentation and the product itself
