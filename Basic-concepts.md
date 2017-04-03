@@ -1,13 +1,25 @@
 ## Glossary
+
 ### Speaker 
 A person that provides his voice for biometric verification (end-user).
+
+### Speaker model
+Voice characteristics of a particular speaker in a particular environment. A speaker may have multiple models for different devices, communication channels or types of audio encoding that he may use. Because all of these  maximize the verification accuracy.
+
 ### UBM
 Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) speaker for a given phrase. It is built from a large data set of speaker models that may also (but do not have to) be the models of end-users.  
   
 A definition by [Douglas Reynolds of MIT Lincoln Laboratory](https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/0802_Reynolds_Biometrics_UBM.pdf):
 > A Universal Background Model (UBM) is a model used in a biometric verification system to represent general, person-independent feature characteristics to be compared against a model of person-specific feature characteristics when making an accept or reject decision. For example, in a speaker verification system, the UBM is a speaker-independent Gaussian Mixture Model (GMM) trained with speech samples from a large set of speakers to represent general speech characteristics. Using a speaker-specific GMM trained with speech samples from a particular enrolled speaker, a likelihood-ratio test for an unknown speech sample can be formed between the match score of the speaker-specific model and the UBM. The UBM may also be used when training the speaker-specific model by acting as a the prior model in MAP parameter estimation.
-* **Password Group** – groups the speakers using the same phrase within your organisation; an appropriate UBM file will be required to create a new Password Group,
-* **Voiceprint** – a biometric statistic model of a user's voice represented by a matrix of parameters created on the basis of training recordings; a given Voiceprint can only be assigned to one Password Group only,
+
+### Phrase
+A short sentence recorded by a speaker in order to have the voice characteristics extracted from it for biometric functionality.
+
+### Password Group
+Groups the speakers that are using the same phrase with a unique set of settings (e.g. verification threshold, UBM, etc.).
+
+### Voiceprint
+a biometric statistic model of a user's voice represented by a matrix of parameters created on the basis of training recordings; a given Voiceprint can only be assigned to one Password Group only,
 * **Voiceprint ID** – a unique Voiceprint ID number used during API method callouts which indicates the biometric model of a given user, 
 * **Playback Activity Detection (PAD)** – a system used to detect the re-use of a voice sample which has already been successfully used during a verification or an enrollment of the specified user
 
