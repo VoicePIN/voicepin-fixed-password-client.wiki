@@ -1,5 +1,3 @@
-## Glossary
-
 ### Speaker 
 A person that provides his voice for biometric verification (end-user).
 
