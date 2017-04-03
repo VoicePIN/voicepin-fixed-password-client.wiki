@@ -1,6 +1,7 @@
 ## Glossary
-*	**UBM** – biometric universal background model for a given phrase; the system can determine which voice parameters in a given phrase are unique and which are common for a group of speakers,
-*	**Password Group** – groups the users using the same phrase within a given organisation; an appropriate UBM file will be required to create a new Password Group,
+* **Speaker** - a person that provides his voice for biometric verification (end-user)
+*	**UBM** – biometric Universal Background Model for a given phrase; 
+*	**Password Group** – groups the speakers using the same phrase within your organisation; an appropriate UBM file will be required to create a new Password Group,
 *	**Voiceprint** – a biometric statistic model of a user's voice represented by a matrix of parameters created on the basis of training recordings; a given Voiceprint can only be assigned to one Password Group only,
 *	**Voiceprint ID** – a unique Voiceprint ID number used during API method callouts which indicates the biometric model of a given user, 
 *	**Playback Activity Detection (PAD)** – a system used to detect the re-use of a voice sample which has already been successfully used during a verification or an enrollment of the specified user
