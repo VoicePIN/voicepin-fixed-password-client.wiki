@@ -1,5 +1,5 @@
 ## Glossary
-* **Speaker** - a person that provides his voice for biometric verification (end-user)
+* **Speaker** --- a person that provides his voice for biometric verification (end-user)
 *	**UBM** – biometric Universal Background Model for a given phrase; 
 *	**Password Group** – groups the speakers using the same phrase within your organisation; an appropriate UBM file will be required to create a new Password Group,
 *	**Voiceprint** – a biometric statistic model of a user's voice represented by a matrix of parameters created on the basis of training recordings; a given Voiceprint can only be assigned to one Password Group only,
