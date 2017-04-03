@@ -3,26 +3,31 @@
 ### Speaker 
 A person that provides his voice for biometric verification (end-user).
 
-### Speaker model
-Voice characteristics of a particular speaker in a particular environment. In order to maximize the verification accuracy, a speaker may have multiple models for different devices, communication channels or types of audio encodings that are used because all of these factors may have a significant influence on the recording, by altering the real voice of a speaker in a different ways.
+### Speaker Model
+Voice characteristics (a biometric statistical model of a Speaker's voice represented by a matrix of parameters created on the basis of enrollment recordings) of a particular Speaker in a particular environment. In order to maximize the verification accuracy, a Speaker may have multiple models for different devices, communication channels or types of audio compression that are used because all of these factors may have a significant influence on the recording by altering the real voice of a Speaker in a different ways.
 
 ### Channel
-A predefined set of typical combinations of factors (types of devices, communication channels or audio encodings) that may alter a speakers voice in different ways.
+A predefined set of typical combinations of factors that may alter a Speakers voice in different ways (types of recording devices, communication channels or audio compression).
 
 ### UBM
-Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) speaker for a given phrase. It is built from a large data set of speaker models that may also (but do not have to) be the models of end-users.  
+Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) Speaker for a given phrase. It is built from a large data set of Speaker Models that may also (but do not have to) be the models of end-users. Depending on the variety of training data each UBM may work best with different types of Channels.  
   
 A definition by [Douglas Reynolds of MIT Lincoln Laboratory](https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/0802_Reynolds_Biometrics_UBM.pdf):
 > A Universal Background Model (UBM) is a model used in a biometric verification system to represent general, person-independent feature characteristics to be compared against a model of person-specific feature characteristics when making an accept or reject decision. For example, in a speaker verification system, the UBM is a speaker-independent Gaussian Mixture Model (GMM) trained with speech samples from a large set of speakers to represent general speech characteristics. Using a speaker-specific GMM trained with speech samples from a particular enrolled speaker, a likelihood-ratio test for an unknown speech sample can be formed between the match score of the speaker-specific model and the UBM. The UBM may also be used when training the speaker-specific model by acting as a the prior model in MAP parameter estimation.
 
 ### Phrase
-A short sentence recorded by a speaker in order to have the voice characteristics extracted from it for biometric functionality.
+A short sentence recorded by a Speaker in order to have the voice characteristics extracted from it for biometric functionality.
 
 ### Password Group
-Groups the speakers that are using the same phrase with a unique set of settings (e.g. verification threshold, UBM, etc.).
+Groups the Speakers that are using the same phrase with a unique set of settings (e.g. verification threshold, UBM, etc.). Depending on the UBM linked to a Password Group it may work best with different types of Channels.
 
 ### Voiceprint
-a biometric statistic model of a user's voice represented by a matrix of parameters created on the basis of training recordings; a given Voiceprint can only be assigned to one Password Group only,
+Speaker's voice characteristics, much like a Speaker Model, with the distinction that one Voiceprint may be used across different Channels. As an example you may consider having two environments in which you verify your Speakers to authorize access to the same system:
+* an IVR–automated Interactive Voice Response system that a Speaker dials into from his private mobile phone
+* a mobile application–software installed on Speakers private mobile phone
+Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which requires using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
+
+ An externally accessible resource with a globally unique identifier that represents speaker's voice characteristics on all supported channels. Hides the complexity of multiple internal speaker models (each for a different channel) a given Voiceprint can only be assigned to one Password Group only,
 * **Voiceprint ID** – a unique Voiceprint ID number used during API method callouts which indicates the biometric model of a given user, 
 * **Playback Activity Detection (PAD)** – a system used to detect the re-use of a voice sample which has already been successfully used during a verification or an enrollment of the specified user
 
