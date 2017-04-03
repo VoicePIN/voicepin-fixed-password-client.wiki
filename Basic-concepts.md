@@ -1,8 +1,10 @@
 ## Glossary
-* **Speaker**–a person that provides his voice for biometric verification (end-user)
-* **UBM** – biometric Universal Background Model for a given phrase; is built from a large data set of speaker models that may also (but do not have to) be the speaker models of end-users  
+### Speaker 
+A person that provides his voice for biometric verification (end-user).
+### UBM
+Biometric *Universal Background Model* which represents voice characteristics of a general (i.e. not a particular one) speaker for a given phrase. It is built from a large data set of speaker models that may also (but do not have to) be the models of end-users.  
   
-A definition by [Douglas Reynolds of MIT Lincoln Laboratory](https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/0802_Reynolds_Biometrics_UBM.pdf)
+A definition by [Douglas Reynolds of MIT Lincoln Laboratory](https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/0802_Reynolds_Biometrics_UBM.pdf):
 > A Universal Background Model (UBM) is a model used in a biometric verification system to represent general, person-independent feature characteristics to be compared against a model of person-specific feature characteristics when making an accept or reject decision. For example, in a speaker verification system, the UBM is a speaker-independent Gaussian Mixture Model (GMM) trained with speech samples from a large set of speakers to represent general speech characteristics. Using a speaker-specific GMM trained with speech samples from a particular enrolled speaker, a likelihood-ratio test for an unknown speech sample can be formed between the match score of the speaker-specific model and the UBM. The UBM may also be used when training the speaker-specific model by acting as a the prior model in MAP parameter estimation.
 * **Password Group** – groups the speakers using the same phrase within your organisation; an appropriate UBM file will be required to create a new Password Group,
 * **Voiceprint** – a biometric statistic model of a user's voice represented by a matrix of parameters created on the basis of training recordings; a given Voiceprint can only be assigned to one Password Group only,
