@@ -29,9 +29,6 @@ Even though in both scenarios each Speaker records his speech using the same phy
 
 Each voiceprint may belong only to one Password Group, therefore allowing one Speaker to use two Phrases would require to create two Voiceprints in different Password Groups.
 
-### Voiceprint ID
-A globally unique Voiceprint identifier used in API.
- 
 ### Playback Activity Detection (PAD)
 Detection of a replay of previously recorded utterance of a Phrase.
 
