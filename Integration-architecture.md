@@ -20,22 +20,30 @@ And this would be an example of logging in:
 
 ## Voice biometrics registration (enrollment)
 
-In order to enable voice biometric log in for a user you would first have to enroll his Voiceprint. To be sure that you collect audio samples from a legitimate user it's best to require that he is already logged in (e.g. with a classic user/password combination), so we can assume that a session exists:
+In order to enable voice biometric log in for a user you would first have to enroll his Voiceprint. **To be sure that you collect audio samples from a legitimate user it's best to require that he is already logged in (e.g. with a classic user/password combination)**, so we can assume that a session exists:
 
 [[images/integration_architecture/client_enrollment.png]]
 
 In the example above each enrollment sample arrives with a session ID. The back end server resolves the username and related Voiceprint ID from the session ID. If user does not have a Voiceprint ID yet (which may be true for the first enrollment sample) it gets created and stored in database. Then the audio sample is used for enrollment. This process is repeated until the Voiceprint is fully trained which takes three correct audio samples.
 
-If voice biometrics would be the only way to log into your system and user is creating his account along with enrollment process, you would probably still have to maintain some registration session so that it is not hijacked by an attacker. For example, if your API would accept only username with enrollment samples, after first sample is delivered and user gets created, an attacker could provide his own enrollment samples if he would know the username. Regular username/password registration does not have this vulnerability because it can be made with one request. This could be achieved with voice biometrics too by requiring all enrollment samples to be recorded before making the request but it might cripple the usability since there is no way to be sure that all of them will be accepted by VoicePIN (some might be rejected due to distortion or wrong phrase utterance). By enrolling the Voiceprint one step at a time the user gets the fastest feedback when something goes wrong.
+**If voice biometrics would be the only way to log into your system and user is creating his account along with enrollment process, you would probably still have to maintain some registration session so that it is not hijacked by an attacker**. For example, if your API would accept only username with enrollment samples, after first sample is delivered and user gets created, an attacker could provide his own enrollment samples if he would know the username. Regular username/password registration does not have this vulnerability because it can be made with one request. This could be achieved with voice biometrics too by requiring all enrollment samples to be recorded before making the request but it might cripple the usability since there is no way to be sure that all of them will be accepted by VoicePIN (some might be rejected due to distortion or wrong phrase utterance). By enrolling the Voiceprint one step at a time the user gets the fastest feedback when something goes wrong.
 
 ## Voice biometrics log in (verification)
 
-Having the user registered, we can now easily create a session using his voice instead of password. Since session ID is not related neither with text password nor audio sample, the rest of the system (e.g. `SOME AUTHORIZED OPERATION`) may remain the same:
+Having the user registered, we can now easily create a session using his voice instead of password. **Since session ID is not related neither with text password nor audio sample, the rest of the system (e.g. `SOME AUTHORIZED OPERATION`) may remain the same:**
 
 [[images/integration_architecture/client_verification.png]]
 
 ### IVR system variation
 
-Previous authentication schemes also fit well with other systems, where user does not have control over the logic of session management. An IVR system, where user controls the flow of the dialog using his voice (ASR; Automatic Speech Recognition) or the phone's keypad (DTMF; Dual Tone Multi Frequency), could be a good example of that. On the previous diagrams, the IVR system could be placed where `User's PC` and `User's smartphone` are (`Any other device`, right?) which would make the existing public API ready for integration. However, in some cases the back-end API might be instead private, making the session management unnecessary. Instead, once the user is verified, his identity could be saved as a dialog's session variable and used throughout the rest of the dialog flow.
+Previous authentication schemes also fit well with other systems, where user does not have control over the logic of session management. An IVR system, where user controls the flow of the dialog using his voice (ASR—Automatic Speech Recognition) or the phone's keypad (DTMF—Dual Tone Multi Frequency), could be a good example of that. On the previous diagrams, the IVR system could be placed where `User's PC` and `User's smartphone` are (`Any other device`, right?), which would make the existing public API ready for integration and unchanged for previously described types of clients. **However, in some cases the back-end API might be instead private, making the session management unnecessary. Instead, once the user is verified, you may wish to store his identity in a dialog's session variable and use it throughout the rest of the dialog flow.**
 
 [[images/integration_architecture/ivr_verification.png]]
+
+In the example above, a caller's phone number is mapped to Voiceprint ID but you may also consider these alternatives:
+* some internal ID of your system
+* make the user type his ID using keypad
+* ask user for his name using Automatic Speech Recognition
+These might be more suitable for users who use multiple phones or who share their phone numbers with the others.
+
+**Enrollment via IVR system could look pretty much the same, although you may want to firs ensure that the legitimate user is on the phone**. For instance, you could require to provide a PIN code that is previously sent to user's e-mail.
