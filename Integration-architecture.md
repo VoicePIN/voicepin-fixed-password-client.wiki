@@ -1,12 +1,21 @@
 The main challenge of correctly integrating VoicePIN into your product is safety. It is extremely important that, whatever architecture you choose, **all authorization related decisions must be made outside of environment that is accessible for users** (i.e. not in JavaScript which is executed in client's browser, not in mobile applications which are executed on client's device, etc.). Consider the following, simple, yet terribly wrong architecture:
 
+[[images/integration_architecture/bad_idea.png]]
+
 Because the decision is made on the clients device, he may alter the code so that he may perform operations he is not authorized to. Moreover, since public API method corresponding to `yourClient.someAuthorizedOperation()` does not accept any security credentials it may be possible to call it outside of the application delivered to user. For this reason always remember to protect your public APIs like you would with normal user/password workflow (require user/password for every secure request or authenticate once with user/password and return secret session ID that will be required with every secure request).
 
 # VoicePIN behind your back end
 
-In this architecture VoicePIN acts somewhat like a password database and therefore must not be publicly accessible. Most of the workflow remains pretty much the same with the exception for when the user is authenticated. This is probably close to your regular user/password workflow:
+In this architecture VoicePIN acts somewhat like a password database and therefore must not be publicly accessible. Most of the workflow remains pretty much the same with the exception for when the user is authenticated. This is probably close to your regular registration with user/password:
 
+[[images/integration_architecture/classic_registration.png]]
 
+And this would be a classic example of logging in:
 
+[[images/integration_architecture/classic_log_in.png]]
 
+In order to enable voice biometric log in for a user you would first have to enroll his voiceprint. To be sure that you collect audio samples from a legitimate user it's best to require that he is already logged in (e.g. with a classic user/password combination), so we can assume that a session exists:
 
+[[images/integration_architecture/client_enrollment.png]]
+
+Otherwise, when voice biometrics would be the only way to log into your system and user is creating his account along with enrollment, you would probably have to still maintain some registration session so that it is not hijacked by an attacker. For example if your API would accept only username with enrollment samples, after first sample is delivered and user gets created, an attacker could provide his own enrollment samples if he would know the username. Regular username/password registration does not have this vulnerability because it can be made with one request. This could be achieved with voice biometrics too by requiring all enrollment samples to be recorded before making the request but it might cripple the usability since there is no way to be sure that all of them will be accepted by VoicePIN (some might be rejected due to distortion or wrong phrase utterance). By enrolling the voiceprint one step at a time the user gets the fastest feedback when something goes wrong.
