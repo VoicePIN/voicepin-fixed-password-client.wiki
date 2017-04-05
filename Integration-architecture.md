@@ -46,4 +46,4 @@ In the example above, a caller's phone number is mapped to Voiceprint ID but you
 * ask user for his name using Automatic Speech Recognition
 These might be more suitable for users who use multiple phones or who share their phone numbers with the others.
 
-**Enrollment via IVR system could look pretty much the same, although you may want to firs ensure that the legitimate user is on the phone**. For instance, you could require to provide a PIN code that is previously sent to user's e-mail.
+**Enrollment via IVR system could look pretty much the same, although you may want to first ensure that the legitimate user is on the phone**. For instance, you could require to provide a PIN code that is previously sent to user's e-mail.
