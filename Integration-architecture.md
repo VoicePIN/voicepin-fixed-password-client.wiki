@@ -6,16 +6,30 @@ Because the decision is made on the clients device, he may alter the code so tha
 
 # VoicePIN behind your back end
 
-In this architecture VoicePIN acts somewhat like a password database and therefore must not be publicly accessible. Most of the workflow remains pretty much the same with the exception for when the user is authenticated. This is probably close to your regular registration with user/password:
+In this architecture VoicePIN acts somewhat like a password database and therefore must not be publicly accessible. Most of the workflow remains pretty much the same with the exception for when the user is authenticated.
+
+## Classic username/password session management
+
+For a better reference let's start with a widely known example of classic session management. This is probably close to your regular registration with user/password:
 
 [[images/integration_architecture/classic_registration.png]]
 
-And this would be a classic example of logging in:
+And this would be an example of logging in:
 
 [[images/integration_architecture/classic_log_in.png]]
 
-In order to enable voice biometric log in for a user you would first have to enroll his voiceprint. To be sure that you collect audio samples from a legitimate user it's best to require that he is already logged in (e.g. with a classic user/password combination), so we can assume that a session exists:
+## Voice biometrics registration (enrollment)
+
+In order to enable voice biometric log in for a user you would first have to enroll his Voiceprint. To be sure that you collect audio samples from a legitimate user it's best to require that he is already logged in (e.g. with a classic user/password combination), so we can assume that a session exists:
 
 [[images/integration_architecture/client_enrollment.png]]
 
-Otherwise, when voice biometrics would be the only way to log into your system and user is creating his account along with enrollment, you would probably have to still maintain some registration session so that it is not hijacked by an attacker. For example if your API would accept only username with enrollment samples, after first sample is delivered and user gets created, an attacker could provide his own enrollment samples if he would know the username. Regular username/password registration does not have this vulnerability because it can be made with one request. This could be achieved with voice biometrics too by requiring all enrollment samples to be recorded before making the request but it might cripple the usability since there is no way to be sure that all of them will be accepted by VoicePIN (some might be rejected due to distortion or wrong phrase utterance). By enrolling the voiceprint one step at a time the user gets the fastest feedback when something goes wrong.
+In the example above each enrollment sample arrives with a session ID. The back end server resolves the username and related Voiceprint ID from the session ID. If user does not have a Voiceprint ID yet (which may be true for the first enrollment sample) it gets created and stored in database. Then the audio sample is used for enrollment. This process is repeated until the Voiceprint is fully trained which takes 3 correct audio samples.
+
+If voice biometrics would be the only way to log into your system and user is creating his account along with enrollment process, you would probably still have to maintain some registration session so that it is not hijacked by an attacker. For example if your API would accept only username with enrollment samples, after first sample is delivered and user gets created, an attacker could provide his own enrollment samples if he would know the username. Regular username/password registration does not have this vulnerability because it can be made with one request. This could be achieved with voice biometrics too by requiring all enrollment samples to be recorded before making the request but it might cripple the usability since there is no way to be sure that all of them will be accepted by VoicePIN (some might be rejected due to distortion or wrong phrase utterance). By enrolling the Voiceprint one step at a time the user gets the fastest feedback when something goes wrong.
+
+## Voice biometrics log in (verification)
+
+Having the user registered we can now easily create a session using his voice instead of password. Since session ID is not related neither with text password nor audio sample, the rest of the system (e.g. `SOME AUTHORIZED OPERATION`) may remain the same:
+
+[[images/integration_architecture/client_verification.png]]
