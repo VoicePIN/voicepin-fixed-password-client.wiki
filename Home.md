@@ -5,5 +5,5 @@ Follow these steps in order to integrate VoicePIN into your own product in no ti
 * [[API]]–analyze and test the VoicePIN API
 * [[Integration architecture]]–learn how to integrate your product with VoicePIN
 * [[Utility libraries]]–speed up integration process using these libraries
-* [FAQ](http://voicepin.com/faq/)–find answers to most common questions about VoicePIN
+* [[Troubleshooting]]–find answers to most common problems faced when integrating VoicePIN
 
