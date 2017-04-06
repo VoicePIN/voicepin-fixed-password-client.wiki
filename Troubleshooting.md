@@ -1,0 +1,1 @@
+Below you can find answers to the most common technical questions, but you may also be interested in our non-technical, feature and security related [FAQ page](http://voicepin.com/faq/).
