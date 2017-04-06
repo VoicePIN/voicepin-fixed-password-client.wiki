@@ -18,7 +18,7 @@ Speaker's voice characteristics, much like a Speaker Model, with the distinction
 * an IVR–automated Interactive Voice Response system that a Speaker dials into from his private mobile phone
 * a mobile application–software installed on Speakers private mobile phone
 
-Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which requires using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
+Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which would require using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
 
 Each voiceprint may belong only to one Password Group, therefore allowing one Speaker to use two Phrases would require to create two Voiceprints in different Password Groups.
 
